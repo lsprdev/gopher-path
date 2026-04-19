@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{.Title}} — Admin</title>
+  <link rel="stylesheet" href="/admin/assets/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <span class="logo">🐹 {{.Title}}</span>
+      <span class="badge">gopher-path admin</span>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="card">
+      <h2>Registered Routes <span class="count">{{len .Routes}}</span></h2>
+      <table class="routes-table">
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Pattern</th>
+            <th>Summary</th>
+            <th>Tags</th>
+            <th>Auth</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Routes}}
+          <tr>
+            <td><span class="method method-{{lower .Method}}">{{.Method}}</span></td>
+            <td class="pattern">{{.Pattern}}</td>
+            <td>{{.Summary}}</td>
+            <td>
+              {{range .Tags}}<span class="tag">{{.}}</span>{{end}}
+            </td>
+            <td>
+              {{if .Protected}}<span class="lock">🔒</span>{{else}}<span class="open">🔓</span>{{end}}
+            </td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card links">
+      <h2>Quick Links</h2>
+      <a href="/swagger.json" target="_blank" class="btn">📄 swagger.json</a>
+      <a href="/swagger" target="_blank" class="btn">🔍 Swagger UI</a>
+    </section>
+  </main>
+
+  <script src="/admin/assets/app.js"></script>
+</body>
+</html>
